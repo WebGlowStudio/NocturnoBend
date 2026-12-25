@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Srećna Nova 2027. godina | Nocturno Bend</title>
+<meta name="description" content="Novogodišnja čestitka: Nocturno Bend želi vam srećnu Novu 2027. godinu, punu pesme, radosti i nezaboravnih proslava.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:title" content="Srećna Nova 2027. godina | Nocturno Bend">
+<meta property="og:description" content="Novogodišnja čestitka: Nocturno Bend želi vam srećnu Novu 2027. godinu, punu pesme, radosti i nezaboravnih proslava.">
+<meta property="og:url" content="https://webglowstudio.github.io/NocturnoBend/cestitka.html">
+<meta property="og:image" content="https://webglowstudio.github.io/NocturnoBend/assets/img/og.jpg">
+<link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Playfair Display';font-weight:400 700;font-style:normal;font-display:swap;src:url(assets/fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:400 700;font-style:normal;font-display:swap;src:url(assets/fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Playfair Display';font-weight:400 700;font-style:italic;font-display:swap;src:url(assets/fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:400 700;font-style:italic;font-display:swap;src:url(assets/fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Jost';font-weight:300 600;font-display:swap;src:url(assets/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Jost';font-weight:300 600;font-display:swap;src:url(assets/fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA}
+
+:root{
+  --green:#10241b;--green2:#0d3326;--green3:#1b4a36;--black:#0b0b0c;
+  --gold:#c9a55a;--gold2:#d6b66c;--gold3:#ecd9a3;--ivory:#f5f0e6;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;background:var(--black)}
+body{font-family:var(--sans);font-weight:300;color:var(--ivory);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+
+.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#143326 0%,#0e2018 42%,#0b0b0c 100%)}
+canvas#fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+/* ---------- envelope ---------- */
+.env-wrap{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;text-align:center;
+  transition:opacity .6s ease,transform .8s ease}
+.env-top{font-size:12px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--gold2);margin-bottom:22px}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:440/290;perspective:1200px;cursor:pointer;background:none;border:0;display:block;
+  filter:drop-shadow(0 30px 50px rgba(0,0,0,.65));transition:transform .35s ease}
+.env:hover{transform:translateY(-4px)}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#12301f 0%,#0d281c 55%,#0a0a0b 100%);border:1px solid rgba(201,165,90,.7)}
+.env .pocket{position:absolute;inset:0;z-index:3;
+  background:linear-gradient(200deg,#0f2c1e 0%,#0c2319 60%,#090909 100%);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  box-shadow:inset 0 0 0 1px rgba(201,165,90,.35)}
+.env .pocket::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,165,90,.22);
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:5;transform-origin:top center;transition:transform .9s cubic-bezier(.6,.05,.3,1),z-index 0s .45s;
+  background:linear-gradient(180deg,#1b4a36 0%,#123626 60%,#0d2a1d 100%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+
+.seal{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:7;width:84px;height:84px;
+  transition:opacity .4s ease,transform .5s ease}
+.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.env-hint{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold3)}
+.env-sub{margin-top:6px;font-size:13px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:rgba(245,240,230,.62)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:translate(-50%,-70%) scale(.7)}
+.gone .env-wrap{opacity:0;transform:scale(.94);pointer-events:none;position:absolute}
+
+/* ---------- card ---------- */
+.card{position:relative;z-index:3;width:min(100%,600px);
+  background:linear-gradient(180deg,#0f2a1e 0%,#0c2018 60%,#0b0d0c 100%);
+  border:1px solid rgba(201,165,90,.8);
+  box-shadow:0 34px 90px rgba(0,0,0,.75),inset 0 0 80px rgba(0,0,0,.35);
+  display:none;flex-direction:column;align-items:center;text-align:center;
+  padding:clamp(28px,4.6vh,52px) clamp(22px,6vw,64px) clamp(22px,3.4vh,36px)}
+.show .card{display:flex;animation:rise 1.2s cubic-bezier(.2,.75,.25,1) both}
+@keyframes rise{0%{opacity:0;transform:translateY(70px) scale(.94)}100%{opacity:1;transform:none}}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(214,182,108,.28);pointer-events:none}
+.cn{position:absolute;width:24px;height:24px;border:0 solid var(--gold2);z-index:2}
+.cn1{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.cn2{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.cn3{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.cn4{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.mono{width:clamp(58px,9vh,78px);height:auto;position:relative;z-index:1}
+.brand{margin-top:clamp(10px,1.6vh,16px);font-weight:500;letter-spacing:.24em;padding-left:.24em;font-size:clamp(12px,1.9vh,15px);text-transform:uppercase;color:var(--ivory)}
+.brand small{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;padding-left:0;font-size:clamp(14px,2vh,17px);color:var(--gold2);margin-top:5px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:clamp(12px,2.2vh,22px) 0 clamp(8px,1.6vh,16px)}
+.orn i{display:block;width:clamp(60px,12vw,110px);height:1px;background:linear-gradient(90deg,rgba(201,165,90,0),var(--gold))}
+.orn i:last-child{background:linear-gradient(90deg,var(--gold),rgba(201,165,90,0))}
+.orn svg{width:22px;height:22px}
+.year{font-family:var(--serif);font-weight:500;font-size:clamp(62px,12vh,112px);line-height:.95;letter-spacing:.04em;padding-left:.04em;
+  background:linear-gradient(180deg,#f3e2b0 0%,#d6b66c 45%,#c9a55a 72%,#9c7a37 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4.6vh,44px);line-height:1.15;margin-top:clamp(10px,2vh,20px);color:var(--ivory)}
+h1 em{font-style:italic;color:var(--gold2)}
+.msg{margin-top:clamp(12px,2.2vh,22px);font-size:clamp(15px,2.1vh,17.5px);line-height:1.65;color:#e2dccf;max-width:440px}
+.sig{margin-top:clamp(12px,2vh,20px);font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.6vh,23px);color:var(--gold2)}
+.sig small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.actions{margin-top:clamp(18px,3vh,30px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;position:relative;z-index:5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 22px;cursor:pointer;text-decoration:none;
+  font-size:12px;letter-spacing:.18em;padding-left:calc(22px + .18em);text-transform:uppercase;
+  border:1px solid rgba(201,165,90,.75);background:transparent;color:var(--gold3);transition:background .3s,border-color .3s,color .3s}
+.btn:hover{background:rgba(201,165,90,.14);border-color:var(--gold2)}
+.btn-solid{background:linear-gradient(180deg,#e0c47e,#c9a55a 60%,#a8873f);color:#0b0b0c;border-color:#d6b66c;font-weight:500}
+.btn-solid:hover{background:linear-gradient(180deg,#ecd9a3,#d6b66c 60%,#c9a55a);color:#0b0b0c}
+.btn svg{width:16px;height:16px;flex:none}
+.btn .ico-off{display:none}
+.btn[aria-pressed="true"] .ico-off{display:block}
+.btn[aria-pressed="true"] .ico-on{display:none}
+.foot{margin-top:clamp(12px,2vh,18px);font-size:11px;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:rgba(214,182,108,.6)}
+
+@media (max-width:420px){
+  .actions{flex-direction:column;align-items:stretch;width:100%}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+@media (max-width:480px){
+  .card{padding:22px 20px 16px}
+  .mono{width:52px}
+  .brand{margin-top:8px}
+  .orn{margin:8px 0 6px}
+  .year{font-size:60px}
+  h1{font-size:27px;margin-top:8px}
+  .msg{margin-top:10px;font-size:15px;line-height:1.55}
+  .sig{margin-top:10px;font-size:18px}
+  .actions{margin-top:14px;gap:8px}
+  .btn{letter-spacing:.12em;padding-left:calc(14px + .12em);padding-right:14px;font-size:11.5px;min-height:42px}
+  .foot{margin-top:9px}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="env-wrap" id="envWrap">
+    <p class="env-top">Novogodišnja čestitka</p>
+    <button class="env" id="env" type="button" aria-label="Otvori čestitku">
+      <span class="body"></span>
+      <span class="pocket"></span>
+      <span class="flap"></span>
+      <span class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0b0b0c" stroke="#c9a55a" stroke-width="1.2"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#c9a55a" stroke-width=".6" opacity=".65"/><text x="24" y="32.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="25" fill="#d6b66c">N</text></svg></span>
+    </button>
+    <p class="env-hint">Imate čestitku od Nocturno Benda</p>
+    <p class="env-sub">Dodirnite koverat da je otvorite</p>
+  </div>
+
+  <article class="card" id="card" aria-live="polite">
+    <span class="cn cn1" aria-hidden="true"></span><span class="cn cn2" aria-hidden="true"></span>
+    <span class="cn cn3" aria-hidden="true"></span><span class="cn cn4" aria-hidden="true"></span>
+    <svg class="mono" viewBox="0 0 48 48" role="img" aria-label="Zlatni monogram N"><rect width="48" height="48" fill="#0b0b0c"/><rect x="1.5" y="1.5" width="45" height="45" fill="none" stroke="#c9a55a" stroke-width="1.2"/><rect x="5" y="5" width="38" height="38" fill="none" stroke="#c9a55a" stroke-width=".6" opacity=".6"/><text x="24" y="33" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="26" fill="#d6b66c">N</text></svg>
+    <p class="brand">Nocturno Bend<small>Muzika za sve vrste proslava</small></p>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="#c9a55a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="#c9a55a"/><circle cx="17.5" cy="16" r="2.5" fill="#c9a55a"/></svg><i></i></div>
+    <div class="year" aria-hidden="true">2027</div>
+    <h1>Srećna Nova <em>2027. godina!</em></h1>
+    <p class="msg">Neka vam nova godina donese pesmu, radost i nezaboravne proslave, uz zdravlje, ljubav i pune čaše u veselom društvu. Želimo vam da svaki vaš trenutak bude ispraćen lepom muzikom!</p>
+    <p class="sig">Vaš Nocturno Bend<small>Svadbe · Rođendani · Punoletstva · Krštenja</small></p>
+    <div class="actions">
+      <a class="btn btn-solid" href="index.html#kalendar" id="backLink">Pogledaj slobodne termine za 2027.</a>
+      <button class="btn" id="music" type="button" aria-pressed="false" aria-label="Uključi muziku">
+        <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+        <span id="musicTxt">Uključi muziku</span>
+      </button>
+    </div>
+    <p class="foot">Srećni praznici!</p>
+  </article>
+</main>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),env=document.getElementById('env'),card=document.getElementById('card');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var opened=false;
+
+
+  env.addEventListener('click',function(){
+    if(opened)return;opened=true;
+    env.classList.add('open');
+    burst();
+    setTimeout(function(){
+      stage.classList.add('gone');
+      stage.classList.add('show');
+      var h=card.querySelector('h1');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});
+    },reduce?10:950);
+  });
+
+  /* ---------- canvas: gold sparkles, confetti, musical notes ---------- */
+  var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,parts=[],amb=[],raf=null;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  window.addEventListener('resize',resize);resize();
+  var GOLDS=['#ecd9a3','#d6b66c','#c9a55a','#f5f0e6'];
+  function ambMake(init){var note=Math.random()<.16;return{x:Math.random()*W,y:init?Math.random()*H:-20,r:.7+Math.random()*1.6,vy:.15+Math.random()*.35,ph:Math.random()*6.28,sw:.2+Math.random()*.4,a:.25+Math.random()*.5,tw:.01+Math.random()*.02,note:note,glyph:Math.random()<.5?'\u266A':'\u266B',rot:(Math.random()-.5)*.6}}
+  function confMake(ox,oy){var t=Math.random();var kind=t<.55?'rect':(t<.8?'dot':'note');var ang=-Math.PI/2+(Math.random()-.5)*2.2,sp=5+Math.random()*9;
+    return{kind:kind,x:ox,y:oy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,g:.12+Math.random()*.06,rot:Math.random()*6.28,vr:(Math.random()-.5)*.25,w:4+Math.random()*6,h:7+Math.random()*7,c:GOLDS[Math.floor(Math.random()*GOLDS.length)],life:1,glyph:Math.random()<.5?'\u266A':'\u266B'}}
+  function burst(){if(reduce)return;var n=W<500?90:150;for(var i=0;i<n;i++)parts.push(confMake(W/2,H*.55))}
+  function star(x,y,r,al,c){ctx.save();ctx.translate(x,y);ctx.globalAlpha=al;ctx.fillStyle=c;var k=r*.25;ctx.beginPath();ctx.moveTo(0,-r);ctx.quadraticCurveTo(k,-k,r,0);ctx.quadraticCurveTo(k,k,0,r);ctx.quadraticCurveTo(-k,k,-r,0);ctx.quadraticCurveTo(-k,-k,0,-r);ctx.fill();ctx.restore()}
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    if(stage.classList.contains('show')){
+      for(var i=0;i<amb.length;i++){var p=amb[i];p.ph+=p.tw;p.y+=p.vy*(p.note?.8:1);p.x+=Math.sin(p.ph*.6)*p.sw;if(p.y>H+24){amb[i]=ambMake(false);continue}
+        var al=p.a*(.6+.4*Math.sin(p.ph*2));
+        if(p.note){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=al*.75;ctx.fillStyle='#d6b66c';ctx.font=(14+p.r*5)+'px "Playfair Display", serif';ctx.fillText(p.glyph,0,0);ctx.restore()}
+        else if(i%4===0){star(p.x,p.y,p.r*2.4,al,'#ecd9a3')}
+        else{ctx.globalAlpha=al;ctx.fillStyle=i%3?'#d6b66c':'#ecd9a3';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}}
+    }
+    for(var j=parts.length-1;j>=0;j--){var c=parts[j];c.vy+=c.g;c.vx*=.99;c.x+=c.vx;c.y+=c.vy;c.rot+=c.vr;if(c.y>H*.7)c.life-=.012;
+      if(c.life<=0||c.y>H+30){parts.splice(j,1);continue}
+      ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.globalAlpha=Math.max(0,c.life);ctx.fillStyle=c.c;
+      if(c.kind==='rect'){ctx.scale(1,Math.cos(c.rot*2));ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h)}
+      else if(c.kind==='dot'){ctx.beginPath();ctx.arc(0,0,c.w*.35,0,Math.PI*2);ctx.fill()}
+      else{ctx.font='20px "Playfair Display", serif';ctx.fillText(c.glyph,0,0)}
+      ctx.restore()}
+    ctx.globalAlpha=1;
+    raf=requestAnimationFrame(frame);
+  }
+  var n=Math.round(Math.min(60,Math.max(26,innerWidth*innerHeight/18000)));for(var i=0;i<n;i++)amb.push(ambMake(true));
+  if(!reduce)raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=null}}else if(!raf&&!reduce)raf=requestAnimationFrame(frame)});
+
+  /* ---------- optional gentle chime (muted by default) ---------- */
+  var btn=document.getElementById('music'),txt=document.getElementById('musicTxt'),ac=null,master=null,timer=null,playing=false,step=0;
+  // gentle waltz-like melody in C major, [freq, beats]
+  var mel=[[523.25,1],[659.25,1],[783.99,1],[659.25,1],[698.46,1],[880.00,1],[783.99,2],
+           [659.25,1],[783.99,1],[1046.50,1],[880.00,1],[783.99,1],[659.25,1],[587.33,2],
+           [523.25,1],[659.25,1],[783.99,1],[1046.50,1],[987.77,1],[783.99,1],[880.00,2],
+           [698.46,1],[880.00,1],[783.99,1],[659.25,1],[587.33,1],[493.88,1],[523.25,3]];
+  var bass=[130.81,174.61,196.00,130.81];
+  var BEAT=.42;
+  function note(f,t,dur,vol,type){var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+  function schedule(){var t=ac.currentTime+.05,bar=0,b=0;
+    for(var i=0;i<mel.length;i++){var f=mel[i][0],d=mel[i][1]*BEAT;
+      note(f,t,d*1.6,.16,'triangle');note(f*2,t,d*1.2,.035,'sine');
+      t+=d}
+    // soft bass on each beat group
+    var tb=ac.currentTime+.05,total=0;for(var k=0;k<mel.length;k++)total+=mel[k][1];
+    for(var s=0;s<total;s+=3){note(bass[(s/3)%4|0],tb+s*BEAT,BEAT*2.6,.07,'sine')}
+    timer=setTimeout(schedule,total*BEAT*1000);
+  }
+  function start(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!ac){ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
+    ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.5,ac.currentTime+.6);
+    clearTimeout(timer);schedule();playing=true;btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Isključi muziku');txt.textContent='Isključi muziku'}
+  function stop(){if(!ac)return;master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.5);
+    clearTimeout(timer);playing=false;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Uključi muziku');txt.textContent='Uključi muziku'}
+  btn.addEventListener('click',function(){playing?stop():start()});
+})();
+</script>
+</body>
+</html>
+
