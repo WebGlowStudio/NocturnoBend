@@ -474,3 +474,10 @@ details p{padding:0 40px 24px 0;color:var(--muted);font-weight:300}
   .hero-cta{margin-top:22px}
   .hero-meta{margin-top:22px;padding-top:16px}
 }
+
+/* kontakt u formi: tri reda pune širine, da e-pošta stane bez sečenja */
+.call-row{grid-template-columns:minmax(0,1fr)}
+.call-row>span{grid-column:auto;padding-right:0}
+.call-row a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:10px 14px}
+.call-row a b{margin-top:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
+@media (max-width:560px){ .call-row{grid-template-columns:minmax(0,1fr)} .call-row>span{grid-column:auto} .call-row a b{font-size:13px} }
